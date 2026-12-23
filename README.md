@@ -4,12 +4,14 @@ A free, open-source recipe costing and menu pricing calculator for independent r
 
 ## Current MVP
 - Add and remove recipe ingredients
-- Enter the cost of each ingredient used in a batch
-- Calculate batch cost and cost per portion
+- Enter purchase pack quantity, recipe quantity used, pack price and usable yield
+- Calculate ingredient cost using pack price × (recipe quantity ÷ pack quantity) ÷ usable yield
+- Calculate batch and per-portion cost
 - Calculate food-cost percentage from a menu selling price
 - Estimate a menu price from a target food-cost percentage
 - Export recipe costing to CSV
 - Keep the current ingredient list in browser local storage
+- Existing saved ingredient data is migrated into the new input format when loaded
 
 ## Run
 Open `index.html` in a modern browser. No server, account, or build tools are required.
@@ -18,15 +20,16 @@ Open `index.html` in a modern browser. No server, account, or build tools are re
 Requires Node.js 18 or newer. Run `npm test` and `npm run check`.
 
 ## Limitations
-This is a planning calculator, not accounting, tax, or business advice. It does not automatically account for GST treatment, supplier pack sizes, yield loss, waste, labour, overheads, delivery commissions, discounts, or changing supplier prices. Review assumptions before using results to set prices. Data stays in one browser and is not backed up or synced.
+This is a planning calculator, not accounting, tax, or business advice. Pack quantity and recipe quantity must use matching units. Yield is the usable percentage after preparation or trimming. GST treatment, labour, packaging, overheads, additional waste, delivery commissions, discounts and changing supplier prices may need separate consideration. Data stays in one browser and is not backed up or synced.
 
 ## Roadmap
-- Supplier pack-size and unit conversion support
-- Yield and trim-loss calculations
-- Labour, packaging, overhead and delivery-fee modelling
-- Recipe library and menu engineering
-- Supplier price history and cost-change alerts
-- Secure accounts, multi-location access and optional hosted plans
+- [x] Pack-size and unit-based ingredient costing
+- [x] Usable yield adjustment
+- [ ] Multiple saved recipes and recipe library
+- [ ] Sub-recipes and prepared components
+- [ ] Supplier price history and cost-change alerts
+- [ ] Labour, packaging, overhead and delivery-fee modelling
+- [ ] Secure accounts, multi-location access and optional hosted plans
 
 ## Licence
 MIT. See `LICENSE`.

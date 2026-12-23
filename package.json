@@ -1,0 +1,13 @@
+{
+  "name": "platecost",
+  "version": "0.1.0",
+  "description": "Open-source recipe costing and menu pricing calculator",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check costing.js && node --check app.js"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

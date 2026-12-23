@@ -1,0 +1,3 @@
+const test=require('node:test');const assert=require('node:assert/strict');const {calculateCost}=require('../costing.js');
+test('calculates batch, portion, food cost and target price',()=>{const r=calculateCost([{cost:12},{cost:8}],4,25,30);assert.equal(r.batchCost,20);assert.equal(r.perPortion,5);assert.equal(r.foodCostPercent,20);assert.equal(Number(r.suggestedPrice.toFixed(2)),16.67);});
+test('handles invalid and zero values safely',()=>{const r=calculateCost([{cost:'bad'},{cost:-4},{cost:3}],0,0,0);assert.equal(r.batchCost,3);assert.equal(r.perPortion,3);assert.equal(r.foodCostPercent,null);assert.equal(r.suggestedPrice,10);});
